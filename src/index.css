@@ -1,0 +1,197 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-base:       #F2EAE0;
+  --bg-card:       #FAF6F1;
+  --bg-card-hover: #FFFFFF;
+  --bg-surface:    #EDE4D8;
+  --border:        #D9CEBC;
+  --border-bright: #BDA6CE;
+  --accent:        #9B8EC7;
+  --accent-soft:   rgba(155,142,199,0.18);
+  --accent-glow:   rgba(155,142,199,0.3);
+  --teal:          #6DA8B4;
+  --teal-soft:     rgba(109,168,180,0.18);
+  --lavender:      #BDA6CE;
+  --lavender-soft: rgba(189,166,206,0.18);
+  --emerald:       #4BAF87;
+  --amber:         #C98A3A;
+  --rose:          #C4646A;
+  --text-primary:  #2A2035;
+  --text-secondary:#5A4E6B;
+  --text-muted:    #9A8FAA;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+.font-mono    { font-family: 'DM Mono', monospace; }
+
+/* Score ring animation */
+@keyframes ring-fill {
+  from { stroke-dashoffset: 251; }
+  to   { stroke-dashoffset: var(--target-offset); }
+}
+.ring-animate { animation: ring-fill 1.2s cubic-bezier(0.4,0,0.2,1) forwards; }
+
+/* Card styles */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-shadow: 0 1px 4px rgba(42,32,53,0.06);
+}
+.card:hover {
+  border-color: var(--border-bright);
+  box-shadow: 0 4px 16px rgba(42,32,53,0.10);
+}
+.card-surface {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+/* Nav tab */
+.nav-tab {
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+  font-family: 'DM Sans', sans-serif;
+}
+.nav-tab:hover { color: var(--text-secondary); }
+.nav-tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* Verdict badges */
+.verdict-pursue  { background: rgba(75,175,135,0.15);  color: #3A9970;  border: 1px solid rgba(75,175,135,0.35); }
+.verdict-pivot   { background: rgba(201,138,58,0.15);  color: #A06A18;  border: 1px solid rgba(201,138,58,0.35); }
+.verdict-abandon { background: rgba(196,100,106,0.15); color: #A04046;  border: 1px solid rgba(196,100,106,0.35); }
+.verdict-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+  letter-spacing: 0.05em; text-transform: uppercase;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-surface); }
+::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 3px; }
+
+/* Slider */
+input[type=range] { -webkit-appearance: none; appearance: none; height: 4px; border-radius: 2px; background: var(--bg-surface); outline: none; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); cursor: pointer; box-shadow: 0 0 6px var(--accent-glow); }
+
+/* Table */
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th { color: var(--text-muted); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 10px 14px; border-bottom: 1px solid var(--border); text-align: left; font-family: 'Plus Jakarta Sans', sans-serif; }
+.data-table td { padding: 13px 14px; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--text-secondary); }
+.data-table tbody tr:hover td { background: var(--bg-surface); }
+.data-table tbody tr:last-child td { border-bottom: none; }
+
+/* Tag */
+.tag { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 600; }
+
+/* Input */
+.dark-input {
+  background: var(--bg-surface); border: 1px solid var(--border);
+  color: var(--text-primary); border-radius: 9px; padding: 10px 14px;
+  font-size: 14px; width: 100%; outline: none; font-family: 'DM Sans', sans-serif;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.dark-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.dark-input::placeholder { color: var(--text-muted); }
+
+/* Buttons */
+.btn-primary {
+  background: var(--accent); color: #fff; border: none; border-radius: 9px;
+  padding: 9px 18px; font-size: 13px; font-weight: 700; cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: opacity 0.15s, box-shadow 0.15s;
+}
+.btn-primary:hover { opacity: 0.88; box-shadow: 0 4px 14px var(--accent-glow); }
+.btn-primary:disabled { opacity: 0.38; cursor: not-allowed; }
+.btn-ghost {
+  background: transparent; color: var(--text-secondary); border: 1px solid var(--border);
+  border-radius: 9px; padding: 9px 16px; font-size: 13px; font-weight: 600; cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.15s;
+}
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.btn-danger { background: rgba(196,100,106,0.12); color: #A04046; border: 1px solid rgba(196,100,106,0.28); border-radius: 7px; padding: 5px 10px; font-size: 12px; cursor: pointer; transition: background 0.15s; }
+.btn-danger:hover { background: rgba(196,100,106,0.22); }
+.btn-sm { padding: 5px 12px; font-size: 12px; border-radius: 7px; }
+
+/* SWOT cards */
+.swot-card { border-radius: 11px; padding: 16px; }
+.swot-strength    { background: rgba(75,175,135,0.08);  border: 1px solid rgba(75,175,135,0.22); }
+.swot-weakness    { background: rgba(196,100,106,0.08); border: 1px solid rgba(196,100,106,0.22); }
+.swot-opportunity { background: rgba(155,142,199,0.08); border: 1px solid rgba(155,142,199,0.22); }
+.swot-threat      { background: rgba(201,138,58,0.08);  border: 1px solid rgba(201,138,58,0.22); }
+
+/* ── Tremor-style component classes ── */
+
+/* TremorCard */
+.t-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 24px;
+  box-shadow: 0 1px 4px rgba(42,32,53,0.06);
+}
+
+/* TremorMetric */
+.t-metric-label {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.07em;
+  text-transform: uppercase; color: var(--text-muted);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  margin-bottom: 6px;
+}
+.t-metric-value {
+  font-size: 34px; font-weight: 800; color: var(--text-primary);
+  font-family: 'Plus Jakarta Sans', sans-serif; line-height: 1;
+}
+.t-metric-sub {
+  font-size: 12px; margin-top: 5px; font-weight: 500;
+}
+
+/* TremorBadgeDelta */
+.t-badge {
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+  font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: 0.04em;
+}
+.t-badge-increase { background: rgba(75,175,135,0.15);  color: #3A9970;  border: 1px solid rgba(75,175,135,0.3); }
+.t-badge-decrease { background: rgba(196,100,106,0.15); color: #A04046;  border: 1px solid rgba(196,100,106,0.3); }
+.t-badge-neutral  { background: rgba(201,138,58,0.15);  color: #A06A18;  border: 1px solid rgba(201,138,58,0.3); }
+
+/* TremorProgressBar */
+.t-progress-track { background: var(--bg-surface); border-radius: 999px; height: 6px; overflow: hidden; }
+.t-progress-fill  { height: 100%; border-radius: 999px; transition: width 0.8s cubic-bezier(0.4,0,0.2,1); }
+
+/* TremorBarChart (hand-rolled) */
+.t-bar-chart { display: flex; align-items: flex-end; gap: 8px; }
+.t-bar-col   { display: flex; flex-direction: column; align-items: center; gap: 5px; flex: 1; }
+.t-bar       { width: 100%; border-radius: 5px 5px 0 0; transition: height 0.8s cubic-bezier(0.4,0,0.2,1); min-width: 16px; }
+.t-bar-label { font-size: 10px; color: var(--text-muted); font-weight: 600; text-transform: capitalize; font-family: 'Plus Jakarta Sans', sans-serif; }
+.t-bar-val   { font-size: 11px; color: var(--text-secondary); font-weight: 700; font-family: 'DM Mono', monospace; }
+
+/* TremorCategoryBar */
+.t-cat-bar { display: flex; height: 8px; border-radius: 999px; overflow: hidden; }
